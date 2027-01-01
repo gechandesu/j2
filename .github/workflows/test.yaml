@@ -1,0 +1,24 @@
+name: Lint and test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    name: V tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup V
+        uses: vlang/setup-v@v1.7
+        with:
+          check-latest: true
+
+      - name: Check formatting
+        run: v fmt -verify .
+
+      - name: Run tests
+        run: |
+          v run tests/make_testdata.vsh
+          v test .
